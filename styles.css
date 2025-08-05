@@ -1,0 +1,1035 @@
+:root {
+    --primary-color: #00a2ff;
+    --secondary-color: #6c7293;
+    --success-color: #0acf97;
+    --info-color: #39afd1;
+    --warning-color: #ffbc00;
+    --danger-color: #fa5c7c;
+    --light-color: #eef2f7;
+    --dark-color: #313a46;
+    --card-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+}
+
+body { 
+    background-color: #f8f9fa; 
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #495057;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+
+.card { 
+    margin-bottom: 1.5rem; 
+    height: 100%; 
+    border-radius: 12px;
+    border: none;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px 0 rgba(34, 41, 47, 0.16);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+}
+
+.stat-value { 
+    font-size: 1.75rem; 
+    font-weight: 700; 
+    margin-bottom: 0.25rem;
+    line-height: 1.1;
+}
+
+.stat-revenue {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    line-height: 1.2;
+    display: block;
+}
+
+.stat-label { 
+    font-size: 0.85rem; 
+    color: var(--secondary-color); 
+    font-weight: 500;
+}
+
+.order-count-label {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+.revenue-info {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+}
+
+/* Hiệu ứng khi hover */
+.card.clickable:hover .stat-revenue {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.card.clickable {
+    overflow: hidden;
+    position: relative;
+}
+
+.card.clickable::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.8), rgba(255,255,255,0));
+    transition: transform 0.5s ease;
+    transform: translateX(-100%);
+}
+
+.card.clickable:hover::before {
+    transform: translateX(100%);
+}
+
+#charts-row canvas { 
+    max-height: 350px; 
+}
+
+.loading-overlay {
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; 
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.9); 
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    z-index: 1050;
+    backdrop-filter: blur(5px);
+}
+
+.hidden { 
+    display: none !important; 
+}
+
+.console-log { 
+    background-color: #f8f9fa; 
+    border: 1px solid #dee2e6; 
+    border-radius: 0.5rem;
+    padding: 1rem; 
+    margin-top: 1.5rem; 
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; 
+    font-size: 12px; 
+    max-height: 300px; 
+    overflow-y: auto; 
+    white-space: pre-wrap; 
+    word-wrap: break-word;
+}
+
+.console-log-title { 
+    font-weight: 600; 
+    margin-bottom: 0.5rem; 
+    color: var(--dark-color);
+}
+
+/* Status badges */
+.status-badge {
+    padding: 0.35em 0.65em;
+    border-radius: 50rem;
+    font-size: 0.75em;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Clickable cards */
+.card.clickable {
+    cursor: pointer;
+}
+
+/* Order list table */
+.order-list-container {
+    margin-top: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+
+.order-list-header {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-list-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.order-table {
+    margin-bottom: 0;
+}
+
+.order-table th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.page-link {
+    color: var(--primary-color);
+}
+
+/* Modern buttons */
+.btn-modern {
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Animation for cards */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    .order-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    /* Đảm bảo phần đối soát và tài chính hiển thị đầu tiên trên điện thoại */
+    #tiktok-money-tab-pane {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    
+    #tiktok-money-tab-pane .financial-row {
+        order: 1 !important;
+    }
+    
+    #tiktok-money-tab-pane .row:nth-child(3) {
+        order: 2 !important;
+    }
+    
+    #tiktok-money-tab-pane .cost-row {
+        order: 3 !important;
+    }
+    
+    /* Cải thiện giao diện cho TikTok Tab trên mobile */
+    .financial-row .card,
+    .cost-row .card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Cải thiện giao diện card trên mobile */
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Custom grid layout cho mobile */
+    .mobile-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+    
+    .mobile-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+    }
+    
+    /* Điều chỉnh padding cho card trên mobile */
+    .card-body {
+        padding: 0.75rem !important;
+    }
+    
+    /* Điều chỉnh cỡ chữ trên mobile */
+    .card h6 {
+        font-size: 0.8rem;
+    }
+    
+    .card h5 {
+        font-size: 1rem;
+    }
+    
+    /* Điều chỉnh cỡ chữ doanh thu lớn trong tab tiền tiktok */
+    .financial-row h3 {
+        font-size: 1.5rem !important;
+    }
+    
+    /* Ẩn biểu tượng trên mobile để tiết kiệm không gian */
+    .card .bi {
+        font-size: 1.5rem !important;
+    }
+    
+    /* Giảm kích thước card đối soát trên mobile */
+    .financial-row .col-6 .d-flex.flex-column {
+        padding: 0.75rem !important;
+    }
+    
+    /* Card doanh thu lớn có padding khác biệt */
+    .financial-row .col-8 .d-flex.flex-column,
+    .financial-row .col-12 .d-flex.flex-column {
+        padding: 0.75rem !important;
+    }
+    
+    /* Điều chỉnh cỡ chữ trong card đối soát */
+    .financial-row h4 {
+        font-size: 1.1rem;
+    }
+    
+    .financial-row h6 {
+        font-size: 0.75rem;
+    }
+    
+    .financial-row p {
+        font-size: 0.85rem;
+    }
+    
+    /* Hiển thị thẻ "Đã đối soát" lớn hơn trên mobile */
+    .financial-row .col-12 h3 {
+        font-size: 1.8rem !important;
+    }
+    
+    /* Biểu đồ nhỏ hơn trên mobile */
+    #tiktok-verification-chart {
+        width: 120px !important;
+        height: 120px !important;
+    }
+    
+    /* Điều chỉnh kích thước số % trong biểu đồ */
+    #tiktok-verification-rate {
+        font-size: 1.5rem !important;
+    }
+    
+    /* Cải thiện cho tab tổng quan trên mobile */
+    #stats-row .card {
+        margin-bottom: 0.75rem;
+    }
+    
+    #stats-row .card-body {
+        padding: 0.75rem !important;
+    }
+    
+    #stats-row .stat-value {
+        font-size: 1.3rem !important;
+    }
+    
+    #stats-row .order-count-label {
+        font-size: 0.8rem;
+    }
+    
+    #stats-row .revenue-info {
+        padding: 0.4rem 0.6rem;
+        margin-top: 0.4rem;
+    }
+    
+    #stats-row .stat-revenue {
+        font-size: 1.2rem;
+    }
+    
+    /* Điều chỉnh biểu đồ trên mobile */
+    #charts-row .card-body {
+        padding: 0.5rem !important;
+    }
+    
+    /* Menu tab trên mobile */
+    .nav-tabs .nav-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Tiêu đề trang trên mobile */
+    h1.fw-bold {
+        font-size: 1.75rem;
+    }
+    
+    /* Padding nhỏ hơn cho container trên mobile */
+    .container-fluid {
+        padding: 0.75rem !important;
+    }
+
+    html, body {
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    .container-fluid {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+        min-height: 100% !important;
+    }
+
+    /* Tối ưu bảng danh sách đơn hàng */
+    #orders-table {
+        display: block;
+        width: 100%;
+    }
+
+    #orders-table thead {
+        display: none; /* Ẩn header trên mobile */
+    }
+
+    #orders-table tbody, 
+    #orders-table tr {
+        display: block;
+        width: 100%;
+    }
+
+    #orders-table td {
+        display: flex;
+        width: 100%;
+        text-align: left;
+        padding: 0.5rem;
+        border: none;
+    }
+
+    #orders-table td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        width: 40%;
+        margin-right: 5%;
+    }
+
+    /* Thêm đường viền giữa các đơn hàng */
+    #orders-table tr {
+        border-bottom: 1px solid #dee2e6;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+    }
+
+    /* Fix cho khoảng trống dưới ở tab Tổng quan */
+    #home-tab-pane {
+        padding-bottom: 0 !important;
+    }
+
+    .content-container {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* Thêm padding nhỏ bên dưới để tránh nội dung bị cắt */
+    #order-list-section {
+        margin-bottom: 1rem !important;
+    }
+
+    #order-list-section .card-footer {
+        padding-bottom: 0.75rem !important;
+    }
+
+    /* Làm rõ hơn phần phân trang */
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem;
+    }
+
+    .page-item .page-link {
+        min-width: 2rem;
+        text-align: center;
+    }
+}
+
+/* Đảm bảo các thẻ chi phí có chiều cao bằng nhau */
+.cost-row .card {
+    height: 100%; 
+}
+
+/* Fix cho các card chi phí có cùng chiều cao */
+#tiktok-money-tab-pane .row:nth-child(4) .card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#tiktok-money-tab-pane .row:nth-child(4) .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Điều chỉnh khoảng cách trong card chi phí */
+#tiktok-money-tab-pane .row:nth-child(4) .card-body h6 {
+    margin-bottom: 0.5rem;
+    white-space: nowrap;
+}
+
+/* Card đặc biệt cho doanh thu tổng lớn hơn */
+.financial-row .rounded h3 {
+    font-size: 2.1rem;
+    line-height: 1.1;
+}
+
+/* Phân chia rõ ràng các nhóm thẻ */
+.financial-row .row > div {
+    margin-bottom: 0.75rem;
+}
+
+/* Hiển thị đơn và doanh thu cùng hàng cho Đã đối soát */
+.financial-row .col-12 .d-flex.flex-column {
+    padding: 1.25rem;
+}
+
+.financial-row .justify-content-between h3 {
+    margin-right: 0.5rem;
+}
+
+/* Các màu nền cho các card khác nhau */
+.financial-row .bg-success {
+    color: #0acf97;
+}
+
+/* Cải thiện hiển thị trên tablet */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    #tiktok-money-tab-pane .row:nth-child(4) .card-body {
+        padding: 0.75rem !important;
+    }
+    
+    #tiktok-money-tab-pane .row:nth-child(4) .card-body h6 {
+        font-size: 0.75rem;
+    }
+    
+    #tiktok-money-tab-pane .row:nth-child(4) .card-body h5 {
+        font-size: 0.9rem;
+    }
+    
+    #tiktok-money-tab-pane .row:nth-child(4) .card-body .bi {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .cost-row .card {
+        height: 100%;
+    }
+    
+    /* Two columns grid for tablet */
+    .tablet-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    /* Fixed size cards for better spacing */
+    .card.tablet-fixed {
+        height: 120px;
+    }
+}
+
+/* Status filter pills */
+.status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.status-pill {
+    padding: 0.35rem 0.75rem;
+    border-radius: 50rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    transition: all 0.2s;
+}
+
+.status-pill:hover, .status-pill.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Fix khoảng trống dư thừa giữa các tab */
+.tab-content > .tab-pane {
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+.tab-content > .tab-pane:not(.active) {
+    display: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+#home-tab-pane {
+    min-height: auto !important;
+    height: auto !important;
+}
+
+/* Đảm bảo chiều cao container phù hợp với nội dung */
+.container-fluid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Đảm bảo tab content không bị ảnh hưởng bởi flex properties */
+#mainTabsContent {
+    flex: 1;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Định dạng content-container mới được thêm vào */
+.content-container {
+    height: auto;
+    overflow: visible;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Điều chỉnh khoảng cách của tab-pane */
+#home-tab-pane {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Đảm bảo order-list-section đáy hiện theo ý muốn */
+#order-list-section.hidden {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Đảm bảo tab Tiền Tiktok hiển thị đúng */
+#tiktok-money-tab-pane {
+    height: auto !important;
+    overflow: visible;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Đảm bảo hàng cuối cùng của tab Tiền Tiktok không bị padding thừa */
+#tiktok-money-tab-pane .row:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Đảm bảo các tab không kéo dài quá mức */
+.tab-pane {
+    overflow: hidden !important;
+}
+
+.tab-pane:not(.active) {
+    height: 0 !important;
+}
+
+/* Sửa khoảng cách cuối cùng của các hàng */
+.row:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Fix cuối cùng cho khoảng trống */
+body, html {
+    min-height: 100vh;
+    scroll-behavior: smooth;
+}
+
+/* Đảm bảo không có khoảng trống dưới */
+.tab-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tab-pane {
+    min-height: 0 !important;
+}
+
+.tab-pane.active {
+    display: flex !important;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0 !important;
+}
+
+.content-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Cải thiện bảng trên mobile */
+@media (max-width: 767.98px) {
+    /* Đảm bảo không có khoảng trống */
+    #mainTabsContent {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    
+    /* Fix nội dung bị cắt - thêm margin nhỏ dưới cùng */
+    .tab-pane.active {
+        margin-bottom: 0.5rem !important;
+    }
+    
+    /* Card card cuối cùng không có margin */
+    .card:last-of-type {
+        margin-bottom: 0.25rem !important;
+    }
+    
+    /* Hiển thị tiêu đề rõ ràng hơn cho mỗi ô trong bảng mobile */
+    #orders-table td:before {
+        color: #6c7293;
+        font-size: 0.85rem;
+    }
+    
+    /* Làm nổi bật ID đơn hàng */
+    #orders-table td:first-child {
+        font-weight: bold;
+        color: var(--primary-color);
+    }
+    
+    /* Thẻ trạng thái nhỏ hơn */
+    .status-badge {
+        font-size: 0.7rem;
+        padding: 0.25em 0.5em;
+    }
+    
+    /* Làm cho bảng dễ nhìn hơn */
+    #orders-table tr {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* Styles for Affiliate Tab */
+#affiliate-tab-pane .card-body h6 {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    color: var(--secondary-color);
+}
+
+#affiliate-tab-pane .card-body h3 {
+    font-weight: 700;
+}
+
+/* Top Affiliate Card */
+#affiliate-tab-pane .bg-warning h5 {
+    font-weight: 600;
+}
+
+#affiliate-tab-pane .bg-warning h4 {
+     color: #664d03; /* Darker warning text color */
+}
+
+#affiliate-tab-pane .bg-warning small {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+/* Affiliate Details Table */
+#affiliate-details-table th {
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+#affiliate-details-table tbody td {
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+/* <<-- THÊM: Ẩn dấu mũi tên mặc định có thể xuất hiện -->> */
+#affiliate-details-table summary::-webkit-details-marker, 
+#affiliate-details-table summary::marker {
+    display: none; 
+    content: "";
+}
+.card-header > *, /* Áp dụng cho cả header của card chứa bảng */
+#affiliate-details-table th::before, 
+#affiliate-details-table th::after {
+    content: none !important;
+    display: none !important;
+}
+/* <<-- KẾT THÚC PHẦN THÊM -->> */
+
+#affiliate-details-table tbody .fw-semibold {
+    color: var(--primary-color);
+}
+
+/* Clickable links in table */
+.aff-order-link {
+    text-decoration: underline;
+    cursor: pointer;
+    color: var(--bs-link-color);
+    transition: color 0.15s ease-in-out;
+}
+
+.aff-order-link:hover {
+    color: var(--bs-link-hover-color);
+}
+
+/* Affiliate Orders Modal */
+#affiliateOrdersModal .modal-dialog {
+    max-width: 95%; /* Allow modal to be wider */
+}
+
+#affiliateOrdersModal .modal-body {
+     max-height: 70vh; /* Limit height and allow scrolling */
+}
+
+#affiliateOrdersModal .table {
+    font-size: 0.875rem; /* Slightly smaller font in modal table */
+}
+
+#affiliateOrdersModal .table thead th {
+    background-color: var(--light-color) !important; /* Ensure header background */
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+/* Responsive improvements for Affiliate tables */
+@media (max-width: 767.98px) {
+    /* Affiliate Details Table on Mobile */
+    #affiliate-details-table thead {
+        display: none;
+    }
+    #affiliate-details-table tbody, 
+    #affiliate-details-table tr {
+        display: block;
+        width: 100%;
+    }
+    #affiliate-details-table tr {
+         border-bottom: 1px solid #dee2e6;
+         margin-bottom: 1rem;
+         padding-bottom: 0.5rem;
+    }
+    #affiliate-details-table td {
+        display: flex;
+        justify-content: space-between; /* Align label and value */
+        width: 100%;
+        text-align: right; /* Value on the right */
+        padding: 0.5rem;
+        border: none;
+    }
+    #affiliate-details-table td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        text-align: left;
+        margin-right: 1rem;
+        white-space: nowrap;
+    }
+    /* Hide STT column on mobile */
+     #affiliate-details-table td:first-child {
+         display: none;
+     }
+     /* Name goes first */
+     #affiliate-details-table td:nth-child(2) {
+         width: 100%;
+         justify-content: flex-start;
+         font-weight: bold;
+         background-color: #f8f9fa;
+         padding: 0.5rem;
+         margin-bottom: 0.5rem;
+     }
+      #affiliate-details-table td:nth-child(2):before {
+         content: none; /* Hide label for name */
+     }
+
+    /* Affiliate Orders Modal Table on Mobile */
+    #affiliate-orders-modal-table thead {
+        display: none;
+    }
+    #affiliate-orders-modal-table tbody, 
+    #affiliate-orders-modal-table tr {
+        display: block;
+        width: 100%;
+    }
+     #affiliate-orders-modal-table tr {
+         border-bottom: 1px solid #dee2e6;
+         margin-bottom: 1rem;
+         padding-bottom: 0.5rem;
+    }
+    #affiliate-orders-modal-table td {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        text-align: right;
+        padding: 0.4rem;
+        border: none;
+    }
+    #affiliate-orders-modal-table td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        text-align: left;
+        margin-right: 1rem;
+        white-space: nowrap;
+        color: #6c7293;
+        font-size: 0.8rem;
+    }
+    #affiliate-orders-modal-table td:first-child {
+        font-weight: bold;
+    }
+} 
+
+/* ------------------------- */
+/* --- AFFILIATE TAB CSS --- */
+/* ------------------------- */
+
+/* Style cho các thẻ thống kê tổng quan */
+.aff-summary-card .card-body {
+    padding: 1rem; /* Giảm padding một chút */
+}
+
+.aff-summary-card h6 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--secondary-color);
+    margin-bottom: 0.25rem !important;
+}
+
+.aff-summary-card h3 {
+    font-size: 1.75rem; /* Giảm cỡ chữ số liệu chính */
+    margin-bottom: 0.1rem !important;
+}
+
+.aff-summary-card p.small {
+    font-size: 0.85rem;
+}
+
+/* Hover effect cho thẻ thống kê */
+.aff-summary-card {
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.aff-summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* Style cho thẻ Top 1 */
+#affiliate-tab-pane .border-warning {
+    border-width: 3px !important;
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.2);
+}
+
+#affiliate-tab-pane .bg-light.border-warning h5 {
+    font-weight: 600;
+}
+
+#affiliate-tab-pane .bg-light.border-warning h4 {
+    color: var(--dark-color); /* Màu tối cho tên top 1 */
+}
+
+/* Style cho bảng chi tiết */
+#affiliate-details-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 0.5rem;
+}
+
+#affiliate-details-table thead th {
+    background-color: #f8f9fa; /* Màu nền header nhạt */
+    border-bottom: 2px solid #dee2e6; /* Đường kẻ dưới đậm hơn */
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    vertical-align: middle;
+}
+
+#affiliate-details-table tbody tr {
+    transition: background-color 0.15s ease-in-out;
+}
+
+#affiliate-details-table tbody tr:hover {
+    background-color: #eef2f7; /* Màu nền khi hover */
+}
+
+#affiliate-details-table tbody td {
+    padding: 0.85rem 0.75rem; /* Tăng padding dọc */
+    vertical-align: middle;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #eff2f5; /* Đường kẻ nhạt giữa các hàng */
+}
+
+#affiliate-details-table tbody td:first-child { /* Cột STT */
+    color: var(--secondary-color);
+    font-size: 0.85rem;
+}
+
+#affiliate-details-table tbody td a.aff-order-link {
+    text-decoration: none; /* Bỏ gạch chân mặc định */
+    border-bottom: 1px dotted var(--bs-link-color); /* Gạch chân kiểu chấm */
+}
+
+#affiliate-details-table tbody td a.aff-order-link:hover {
+    border-bottom-style: solid; /* Gạch chân liền khi hover */
+}
+
+#affiliate-details-table tfoot td {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    font-size: 0.9rem;
+    background-color: #f8f9fa;
+    border-top: 2px solid #dee2e6;
+}
+
+/* Căn chỉnh responsive cho bảng AFF nếu cần thêm */
+@media (max-width: 767.98px) {
+    #affiliate-details-table td:before {
+        width: 45%; /* Tăng chiều rộng label */
+        color: #6c7293;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+     /* Ẩn cột STT nếu không cần thiết trên mobile */
+    /* #affiliate-details-table th:first-child, 
+       #affiliate-details-table td:first-child {
+        display: none;
+    } */
+} 

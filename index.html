@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Đơn hàng TikTok Shop (2025)</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+    <!-- Google Font - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="d-flex flex-column align-items-center">
+            <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Đang tải dữ liệu...</span>
+            </div>
+            <p class="mb-0 fw-semibold">Đang tải dữ liệu...</p>
+        </div>
+    </div>
+
+    <div class="container-fluid py-4 px-4">
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs mb-4" id="mainTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Tổng quan</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tiktok-money-tab" data-bs-toggle="tab" data-bs-target="#tiktok-money-tab-pane" type="button" role="tab" aria-controls="tiktok-money-tab-pane" aria-selected="false">Tiền Tiktok</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="affiliate-tab" data-bs-toggle="tab" data-bs-target="#affiliate-tab-pane" type="button" role="tab" aria-controls="affiliate-tab-pane" aria-selected="false">AFF</button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="mainTabsContent">
+            <!-- Tab 1: Home/Tổng quan -->
+            <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="fw-bold">Báo cáo Đơn hàng TikTok Shop</h1>
+                </div>
+
+                <!-- Error Message Area -->
+                <div id="error-message" class="alert alert-danger hidden" role="alert"></div>
+
+                <!-- Controls Row -->
+                <div class="card mb-4">
+                    <div class="card-body p-3">
+                        <div class="row align-items-start">
+                            <div class="col-md-4 mb-3">
+                                <label for="date-range-picker" class="form-label">Chọn khoảng thời gian:</label>
+                                <div class="input-group">
+                                    <input type="text" id="date-range-picker" class="form-control" placeholder="Chọn ngày...">
+                                    <button id="refresh-data-btn" class="btn btn-primary">
+                                        <i class="bi bi-arrow-clockwise"></i>
+                                    </button>
+                                </div>
+                                <small id="last-update-time" class="text-muted d-block mt-1"></small>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    <button class="btn btn-sm btn-outline-secondary" data-range="today">Hôm nay</button>
+                                    <button class="btn btn-sm btn-outline-secondary" data-range="last7days">7 ngày qua</button>
+                                    <button class="btn btn-sm btn-outline-secondary" data-range="thisMonth">Tháng này</button>
+                                    <button class="btn btn-sm btn-outline-secondary" data-range="lastMonth">Tháng trước</button>
+                                    <button class="btn btn-sm btn-outline-secondary" data-range="thisYear">Năm nay</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add a div to constrain the content height -->
+                <div class="content-container">
+                <!-- Statistics Row -->
+                <div class="row" id="stats-row">
+                    <!-- Hàng 1: Tổng số đơn, Đã nhận hàng, Đã gửi hàng -->
+                    <div class="col-md-4 col-6 mb-3">
+                        <div class="card text-white bg-primary clickable" data-status="all">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div>
+                                        <div class="order-count-label">Tổng số đơn</div>
+                                        <div class="stat-value" id="stat-total-orders">0</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-25 rounded-circle p-2">
+                                        <i class="bi bi-box-seam fs-3"></i>
+                                    </div>
+                                </div>
+                                <div class="revenue-info text-white">
+                                    <div class="d-flex flex-column">
+                                        <span class="mb-1 small">Doanh thu</span>
+                                        <span class="stat-revenue" id="stat-all-revenue">0₫</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6 mb-3">
+                        <div class="card text-white bg-success clickable" data-status="completed">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div>
+                                        <div class="order-count-label">Đã nhận hàng</div>
+                                        <div class="stat-value" id="stat-completed-orders">0</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-25 rounded-circle p-2">
+                                        <i class="bi bi-check-circle fs-3"></i>
+                                    </div>
+                                </div>
+                                <div class="revenue-info text-white">
+                                    <div class="d-flex flex-column">
+                                        <span class="mb-1 small">Doanh thu</span>
+                                        <span class="stat-revenue" id="stat-completed-revenue">0₫</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6 mb-3">
+                        <div class="card text-white bg-info clickable" data-status="shipped">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div>
+                                        <div class="order-count-label">Đã gửi hàng</div>
+                                        <div class="stat-value" id="stat-shipped-orders">0</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-25 rounded-circle p-2">
+                                        <i class="bi bi-truck fs-3"></i>
+                                    </div>
+                                </div>
+                                <div class="revenue-info text-white">
+                                    <div class="d-flex flex-column">
+                                        <span class="mb-1 small">Doanh thu</span>
+                                        <span class="stat-revenue" id="stat-shipped-revenue">0₫</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hàng 2: Đã hoàn, Đang hoàn, Đã huỷ -->
+                    <div class="col-md-4 col-6 mb-3">
+                        <div class="card text-white bg-warning clickable" data-status="returned">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div>
+                                        <div class="order-count-label">Đã hoàn</div>
+                                        <div class="stat-value" id="stat-returned-orders">0</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-25 rounded-circle p-2">
+                                        <i class="bi bi-arrow-return-left fs-3"></i>
+                                    </div>
+                                </div>
+                                <div class="revenue-info text-white">
+                                    <div class="d-flex flex-column">
+                                        <span class="mb-1 small">Doanh thu mất</span>
+                                        <span class="stat-revenue" id="stat-returned-revenue">0₫</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6 mb-3">
+                        <div class="card text-white bg-secondary clickable" data-status="returning">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div>
+                                        <div class="order-count-label">Đang hoàn</div>
+                                        <div class="stat-value" id="stat-returning-orders">0</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-25 rounded-circle p-2">
+                                        <i class="bi bi-arrow-repeat fs-3"></i>
+                                    </div>
+                                </div>
+                                <div class="revenue-info text-white">
+                                    <div class="d-flex flex-column">
+                                        <span class="mb-1 small">Doanh thu rủi ro</span>
+                                        <span class="stat-revenue" id="stat-returning-revenue">0₫</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6 mb-3">
+                        <div class="card text-white bg-danger clickable" data-status="canceled">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div>
+                                        <div class="order-count-label">Đã huỷ</div>
+                                        <div class="stat-value" id="stat-canceled-orders">0</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-25 rounded-circle p-2">
+                                        <i class="bi bi-x-circle fs-3"></i>
+                                    </div>
+                                </div>
+                                <div class="revenue-info text-white">
+                                    <div class="d-flex flex-column">
+                                        <span class="mb-1 small">Doanh thu mất</span>
+                                        <span class="stat-revenue" id="stat-canceled-revenue">0₫</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hàng 3: Đã xác nhận, Đang đóng hàng -->
+                    <div class="col-md-6 col-6 mb-3">
+                        <div class="card text-dark bg-light clickable" data-status="confirmed">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div>
+                                        <div class="order-count-label text-secondary">Đã xác nhận</div>
+                                        <div class="stat-value" id="stat-confirmed-orders">0</div>
+                                    </div>
+                                    <div class="bg-secondary bg-opacity-10 rounded-circle p-2">
+                                        <i class="bi bi-check-square fs-3"></i>
+                                    </div>
+                                </div>
+                                <div class="revenue-info bg-light">
+                                    <div class="d-flex flex-column">
+                                        <span class="mb-1 text-secondary small">Doanh thu</span>
+                                        <span class="stat-revenue text-primary" id="stat-confirmed-revenue">0₫</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-6 mb-3">
+                        <div class="card text-white bg-primary clickable" style="background-color: #007bff !important;" data-status="packing">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div>
+                                        <div class="order-count-label">Đang đóng hàng</div>
+                                        <div class="stat-value" id="stat-packing-orders">0</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-25 rounded-circle p-2">
+                                        <i class="bi bi-box fs-3"></i>
+                                    </div>
+                                </div>
+                                <div class="revenue-info text-white">
+                                    <div class="d-flex flex-column">
+                                        <span class="mb-1 small">Doanh thu</span>
+                                        <span class="stat-revenue" id="stat-packing-revenue">0₫</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row mt-2" id="charts-row">
+                    <div class="col-md-8 mb-3">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span>Doanh thu theo Ngày</span>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-secondary active" data-chart-type="line">
+                                        <i class="bi bi-graph-up"></i>
+                                    </button>
+                                    <button class="btn btn-outline-secondary" data-chart-type="bar">
+                                        <i class="bi bi-bar-chart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body p-2 p-md-3">
+                                <canvas id="revenue-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-header">Phân bổ Trạng thái</div>
+                            <div class="card-body p-2 p-md-3">
+                                <canvas id="status-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order List Section -->
+                <div class="card mb-4 hidden" id="order-list-section">
+                    <div class="card-header bg-light py-2 px-3">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <span class="fw-bold" id="order-list-status">Tất cả đơn hàng</span>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <input type="text" class="form-control form-control-sm d-inline-block me-2 d-none" id="tracking-filter-input" placeholder="Lọc mã vận đơn..." style="width: 180px; max-width: 60%; display: inline-block;">
+                                <button type="button" class="btn-close" id="close-order-list" aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="p-3 border-bottom d-flex align-items-center gap-2">
+                            <input type="text" class="form-control form-control-sm" id="order-id-filter-input" placeholder="Nhập Mã vận đơn để lọc..." style="flex-grow: 1; max-width: 300px;">
+                            <button class="btn btn-sm btn-success" id="export-orders-excel-btn" disabled><i class="bi bi-file-earmark-excel"></i> Xuất Excel</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0" id="orders-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID Đơn hàng</th>
+                                        <th>Ngày</th>
+                                        <th>Mã vận đơn</th>
+                                        <th>Trạng thái</th>
+                                        <th>Sản phẩm</th>
+                                        <th>Ghi chú</th>
+                                        <th class="text-end">Doanh thu</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-table-body">
+                                    <!-- Order rows will be injected here by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center p-3 border-top flex-wrap gap-2">
+                            <div id="order-list-info" class="text-muted small"></div>
+                            <div class="ms-md-auto">
+                                <label for="orders-per-page" class="form-label form-label-sm me-1 d-inline-block">Hiển thị:</label>
+                                <select id="orders-per-page" class="form-select form-select-sm d-inline-block" style="width: auto;">
+                                    <option value="10" selected>10 đơn</option>
+                                    <option value="25">25 đơn</option>
+                                    <option value="50">50 đơn</option>
+                                    <option value="100">100 đơn</option>
+                                    <option value="all">Tất cả</option>
+                                </select>
+                            </div>
+                            <nav aria-label="Orders pagination">
+                                <ul class="pagination pagination-sm mb-0" id="orders-pagination">
+                                    <!-- Pagination items will be injected here -->
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                </div><!-- End content-container -->
+            </div>
+            <!-- Tab 2: TikTok Money -->
+            <div class="tab-pane fade" id="tiktok-money-tab-pane" role="tabpanel" aria-labelledby="tiktok-money-tab" tabindex="0">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="fw-bold">Tiền Tiktok Shop</h1>
+                    <span class="badge bg-info text-white px-3 py-2">V1.0</span>
+                </div>
+
+                <!-- Content container to match home tab -->
+                <div class="content-container">
+                <!-- Controls Row -->
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-2 mb-md-0">
+                        <div class="input-group">
+                            <input type="text" id="tiktok-date-range-picker" class="form-control" placeholder="Chọn ngày...">
+                            <button id="tiktok-refresh-data-btn" class="btn btn-primary">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-sm btn-outline-secondary" data-tiktok-range="today">Hôm nay</button>
+                            <button class="btn btn-sm btn-outline-secondary" data-tiktok-range="last7days">7 ngày qua</button>
+                            <button class="btn btn-sm btn-outline-secondary" data-tiktok-range="thisMonth">Tháng này</button>
+                            <button class="btn btn-sm btn-outline-secondary" data-tiktok-range="lastMonth">Tháng trước</button>
+                            <button class="btn btn-sm btn-outline-secondary" data-tiktok-range="thisYear">Năm nay</button>
+                        </div>
+                        <small id="tiktok-last-update-time" class="text-muted d-block mt-1"></small>
+                    </div>
+                </div>
+
+                <!-- Thống kê chính -->
+                <div class="row mb-4 order-md-2 order-1">
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="text-muted mb-2">Tổng số đơn</h6>
+                                <h3 class="fw-bold mb-0" id="tiktok-total-orders">0</h3>
+                                <p class="text-success mt-2 mb-0" id="tiktok-total-revenue">0₫</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="text-muted mb-2">Đơn 'Đã nhận'</h6>
+                                <h3 class="fw-bold mb-0 text-success" id="tiktok-da-nhan-orders">0</h3>
+                                <p class="text-success mt-2 mb-0" id="tiktok-da-nhan-revenue">0₫</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="text-muted mb-2">Đơn hủy</h6>
+                                <h3 class="fw-bold mb-0 text-danger" id="tiktok-total-canceled">0</h3>
+                                <p class="text-danger mt-2 mb-0" id="tiktok-canceled-revenue">0₫</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="text-muted mb-2">Đơn hoàn</h6>
+                                <h3 class="fw-bold mb-0 text-warning" id="tiktok-total-returned">0</h3>
+                                <p class="text-warning mt-2 mb-0" id="tiktok-returned-revenue">0₫</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chi phí -->
+                <div class="row mb-4 order-md-3 order-2 cost-row">
+                    <div class="col-12">
+                        <h5 class="mb-3">Chi phí</h5>
+                    </div>
+                    <div class="col-md-10 col-12 mx-auto">
+                        <div class="row g-3">
+                            <div class="col-md-3 col-6"> 
+                                <div class="card h-100 text-center">
+                                    <div class="card-body p-2 p-md-3">
+                                        <i class="bi bi-people fs-3 text-danger mb-2"></i>
+                                        <h6 class="text-muted fs-7">Chi phí AFF</h6>
+                                        <h5 class="text-danger" id="tiktok-aff-cost">0₫</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6"> 
+                                <div class="card h-100 text-center">
+                                    <div class="card-body p-2 p-md-3">
+                                        <i class="bi bi-shop fs-3 text-danger mb-2"></i>
+                                        <h6 class="text-muted fs-7">Phí sàn 9%</h6>
+                                        <h5 class="text-danger" id="tiktok-platform-fee-9pct">0₫</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6"> 
+                                <div class="card h-100 text-center">
+                                    <div class="card-body p-2 p-md-3">
+                                        <i class="bi bi-tags fs-3 text-danger mb-2"></i>
+                                        <h6 class="text-muted fs-7">Phí xtra 2%</h6>
+                                        <h5 class="text-danger" id="tiktok-extra-fee-2pct">0₫</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6"> 
+                                <div class="card h-100 text-center">
+                                    <div class="card-body p-2 p-md-3">
+                                        <i class="bi bi-lightning fs-3 text-danger mb-2"></i>
+                                        <h6 class="text-muted fs-7">Phí sale 1%</h6>
+                                        <h5 class="text-danger" id="tiktok-flash-sale-fee-1pct">0₫</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6"> 
+                                <div class="card h-100 text-center">
+                                    <div class="card-body p-2 p-md-3">
+                                        <i class="bi bi-truck fs-3 text-danger mb-2"></i>
+                                        <h6 class="text-muted fs-7">Phí vận chuyển</h6>
+                                        <h5 class="text-danger" id="tiktok-shipping-cost">0₫</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6"> 
+                                <div class="card h-100 text-center">
+                                    <div class="card-body p-2 p-md-3">
+                                        <i class="bi bi-box-arrow-down fs-3 text-danger mb-2"></i>
+                                        <h6 class="text-muted fs-7">Phí VC Shop</h6>
+                                        <h5 class="text-danger" id="tiktok-seller-shipping-cost">0₫</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card QC 1: Tổng nộp & Thuế -->
+                            <div class="col-md-3 col-6"> 
+                                <div class="card h-100 text-center">
+                                    <div class="card-body p-2 p-md-3 d-flex flex-column justify-content-center">
+                                        <i class="bi bi-cash-coin fs-3 text-danger mb-2"></i>
+                                        <h6 class="text-muted fs-7 mb-1">Tiền QC (Nộp/Thuế)</h6>
+                                        <div class="mt-auto">
+                                            <p class="mb-1 small text-muted">Tổng nộp:</p>
+                                            <h5 class="text-danger mb-2" id="tiktok-ad-deposit">0₫</h5>
+                                            <p class="mb-1 small text-muted">Thuế (5%):</p>
+                                            <h5 class="text-danger mb-0" id="tiktok-ad-tax">0₫</h5> 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card QC 2: Thực tế -->
+                            <div class="col-md-3 col-6"> 
+                                <div class="card h-100 text-center">
+                                    <div class="card-body p-2 p-md-3 d-flex flex-column justify-content-center">
+                                        <i class="bi bi-megaphone fs-3 text-danger mb-2"></i>
+                                        <h6 class="text-muted fs-7 mb-1">Tiền QC (Thực tế)</h6>
+                                        <div class="mt-auto">
+                                            <p class="mb-1 small text-muted">Thực tế:</p>
+                                            <h5 class="text-danger mb-0" id="tiktok-ad-actual-cost-card">0₫</h5> 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial & Verification (Đối soát & Tài chính) -->
+                <div class="row financial-row mb-4 order-1">
+                    <div class="col-12">
+                        <h5 class="mb-3">Đối soát & Tài chính</h5>
+                    </div>
+                    <div class="col-md-8 mb-4 mb-md-0">
+                        <div class="card h-100">
+                            <div class="card-body p-3">
+                                <div class="row g-3">
+                                    <!-- ROW 1: Tổng doanh thu, Chi phí sàn -->
+                                    <div class="col-md-8 col-8">
+                                        <div class="d-flex flex-column p-3 rounded h-100" style="background-color: #f0f9f4;">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="bg-success bg-opacity-10 p-2 rounded me-2">
+                                                    <i class="bi bi-currency-dollar fs-3 text-success"></i>
+                                                </div>
+                                                <h6 class="mb-0">Tổng doanh thu</h6>
+                                            </div>
+                                            <h3 class="mb-1 text-success" id="tiktok-da-nhan-revenue-copy">0₫</h3>
+                                            <p class="mb-0 small text-success">Đơn đã nhận: <span id="tiktok-da-nhan-orders-copy">0</span></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-4">
+                                        <div class="d-flex flex-column p-3 rounded h-100" style="background-color: #fef8f8;">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="bg-danger bg-opacity-10 p-2 rounded me-2">
+                                                    <i class="bi bi-cash-stack text-danger"></i>
+                                                </div>
+                                                <h6 class="mb-0 small">Chi phí sàn</h6>
+                                            </div>
+                                            <h4 class="mb-0 text-danger" id="tiktok-total-platform-fees">0₫</h4>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- ROW 2: Đã đối soát, Chi phí quảng cáo (mới) -->
+                                    <div class="col-md-8 col-8 mt-1"> 
+                                        <div class="d-flex flex-column p-3 rounded h-100" style="background-color: #f0f9f4;">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="bg-success bg-opacity-10 p-2 rounded me-2">
+                                                    <i class="bi bi-check-circle fs-4 text-success"></i>
+                                                </div>
+                                                <h6 class="mb-0">Đã đối soát</h6>
+                                            </div>
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <h3 class="mb-0 text-success" id="tiktok-verified-orders">0</h3>
+                                                <h5 class="mb-0 text-success" id="tiktok-verified-revenue">0₫</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-4 mt-1"> 
+                                        <div class="d-flex flex-column p-3 rounded h-100" style="background-color: #fef8f8;">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="bg-danger bg-opacity-10 p-2 rounded me-2">
+                                                    <i class="bi bi-megaphone text-danger"></i>
+                                                </div>
+                                                <h6 class="mb-0 small">Chi phí QC</h6>
+                                            </div>
+                                            <h4 class="mb-0 text-danger" id="tiktok-financial-ad-cost">0₫</h4>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- ROW 3: Chưa đối soát, Số dư -->
+                                    <div class="col-md-6 col-6 mt-1">
+                                        <div class="d-flex flex-column p-3 rounded h-100" style="background-color: #f4f8fc;">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="bg-primary bg-opacity-10 p-2 rounded me-2">
+                                                    <i class="bi bi-hourglass-split text-primary"></i>
+                                                </div>
+                                                <h6 class="mb-0 small">Chưa đối soát</h6>
+                                            </div>
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <h5 class="mb-0 text-primary" id="tiktok-unverified-completed">0</h5>
+                                                <p class="mb-0 small text-primary" id="tiktok-unverified-revenue">0₫</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-6">
+                                        <div class="d-flex flex-column p-3 rounded h-100" style="background-color: #f0f9f4;">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="bg-success bg-opacity-10 p-2 rounded me-2">
+                                                    <i class="bi bi-wallet2 text-success"></i>
+                                                </div>
+                                                <h6 class="mb-0 small">Số dư hiện tại</h6>
+                                            </div>
+                                            <h5 class="mb-0 text-success" id="tiktok-current-balance">0₫</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-6">
+                                        <div class="d-flex flex-column p-3 rounded h-100" style="background-color: #f0f9f4;">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="bg-success bg-opacity-10 p-2 rounded me-2">
+                                                    <i class="bi bi-bank text-success"></i>
+                                                </div>
+                                                <h6 class="mb-0 small">Đã rút tổng</h6>
+                                            </div>
+                                            <h5 class="mb-0 text-success" id="tiktok-withdrawn-amount">0₫</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-6">
+                                        <div class="d-flex flex-column p-3 rounded h-100" style="background-color: #e9ecef;">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="bg-info bg-opacity-10 p-2 rounded me-2">
+                                                    <i class="bi bi-calendar-check text-info"></i>
+                                                </div>
+                                                <h6 class="mb-0 small" id="tiktok-withdrawn-in-range-label">Đã rút (bộ lọc)</h6>
+                                            </div>
+                                            <h5 class="mb-0 text-info" id="tiktok-withdrawn-in-range">0₫</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                                <div class="position-relative" style="width: 180px; height: 180px; max-width: 100%;">
+                                    <canvas id="tiktok-verification-chart"></canvas>
+                                    <div class="position-absolute top-50 start-50 translate-middle text-center">
+                                        <h3 class="mb-0" id="tiktok-verification-rate">0%</h3>
+                                        <small class="text-muted">Đã đối soát</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div><!-- End content-container -->
+            </div>
+            <!-- Tab 3: Affiliate (AFF) -->
+            <div class="tab-pane fade" id="affiliate-tab-pane" role="tabpanel" aria-labelledby="affiliate-tab" tabindex="0">
+                <!-- Tiêu đề Tab -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="fw-bold">Thống kê Affiliate</h1>
+                    <span id="aff-version-badge" class="badge bg-secondary text-white px-3 py-2">V1.0</span>
+                </div>
+
+                <!-- Khu vực controls (Date Picker, Refresh) -->
+                <div class="card mb-4">
+                    <div class="card-body p-3">
+                        <div class="row align-items-start">
+                            <div class="col-md-4 mb-3">
+                                <label for="aff-date-range-picker" class="form-label">Chọn khoảng thời gian (Theo ngày tạo đơn):</label>
+                                <div class="input-group">
+                                    <input type="text" id="aff-date-range-picker" class="form-control" placeholder="Chọn ngày...">
+                                    <button id="aff-refresh-data-btn" class="btn btn-primary">
+                                        <i class="bi bi-arrow-clockwise"></i>
+                                    </button>
+                                </div>
+                                <small id="aff-last-update-time" class="text-muted d-block mt-1"></small>
+                            </div>
+                            <div class="col-md-8">
+                                <!-- Có thể thêm các nút preset ngày ở đây nếu cần -->
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                     <button class="btn btn-sm btn-outline-secondary" data-aff-range="today">Hôm nay</button>
+                                    <button class="btn btn-sm btn-outline-secondary" data-aff-range="last7days">7 ngày qua</button>
+                                    <button class="btn btn-sm btn-outline-secondary" data-aff-range="thisMonth">Tháng này</button>
+                                    <button class="btn btn-sm btn-outline-secondary" data-aff-range="lastMonth">Tháng trước</button>
+                                    <button class="btn btn-sm btn-outline-secondary" data-aff-range="thisYear">Năm nay</button>
+                                </div>
+                            </div>
+                        </div>
+        </div>
+    </div>
+
+                 <!-- Khu vực Thống kê tổng quan & Top AFF -->
+                <div class="row mb-4">
+                    <!-- 4 Thẻ Thống kê Tổng -->
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-6 col-6 mb-3">
+                                <div class="card h-100 aff-summary-card">
+                                    <div class="card-body text-center d-flex flex-column justify-content-center">
+                                        <div class="mb-2"><i class="bi bi-people-fill fs-2 text-primary"></i></div>
+                                        <h6 class="text-muted mb-1">Tổng đơn AFF</h6>
+                                        <h3 class="fw-bold mb-0" id="aff-stat-total">0</h3>
+                                        <p class="text-muted mt-1 mb-0 small" id="aff-stat-total-revenue">0₫</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-6 mb-3">
+                                <div class="card h-100 aff-summary-card">
+                                    <div class="card-body text-center d-flex flex-column justify-content-center">
+                                         <div class="mb-2"><i class="bi bi-check-circle-fill fs-2 text-success"></i></div>
+                                        <h6 class="text-muted mb-1">Đơn hoàn thành</h6>
+                                        <h3 class="fw-bold mb-0" id="aff-stat-completed">0</h3>
+                                        <p class="text-muted mt-1 mb-0 small" id="aff-stat-completed-revenue">0₫</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-6 mb-3">
+                                <div class="card h-100 aff-summary-card">
+                                     <div class="card-body text-center d-flex flex-column justify-content-center">
+                                         <div class="mb-2"><i class="bi bi-arrow-repeat fs-2 text-info"></i></div>
+                                        <h6 class="text-muted mb-1">Đơn đang xử lý</h6>
+                                        <h3 class="fw-bold mb-0" id="aff-stat-processing">0</h3>
+                                        <p class="text-muted mt-1 mb-0 small" id="aff-stat-processing-revenue">0₫</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-6 mb-3">
+                                <div class="card h-100 aff-summary-card">
+                                    <div class="card-body text-center d-flex flex-column justify-content-center">
+                                         <div class="mb-2"><i class="bi bi-x-octagon-fill fs-2 text-danger"></i></div>
+                                        <h6 class="text-muted mb-1">Đơn đã hủy</h6>
+                                        <h3 class="fw-bold mb-0" id="aff-stat-canceled">0</h3>
+                                        <p class="text-muted mt-1 mb-0 small" id="aff-stat-canceled-revenue">0₫</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Thẻ Top 1 AFF -->
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 bg-light border-warning border-2">
+                             <div class="card-body text-center d-flex flex-column justify-content-center align-items-center">
+                                <i class="bi bi-trophy-fill fs-1 mb-3 text-warning"></i>
+                                <h5 class="mb-1 text-dark">Top 1 Doanh thu</h5>
+                                <h4 class="fw-bold mb-1 text-dark" id="aff-top-name">-</h4>
+                                <p class="fs-5 mb-2 fw-semibold text-primary" id="aff-top-revenue">0₫</p>
+                                <small class="text-muted fst-italic">(Theo Cơ sở HH Ước tính - Cột T)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bảng chi tiết Affiliate -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Chi tiết Affiliate</h5>
+                        <!-- <<-- THÊM: Dropdown chọn số dòng -->>
+                        <div class="d-flex align-items-center">
+                            <label for="aff-items-per-page" class="form-label mb-0 me-2 small">Hiển thị:</label>
+                            <select id="aff-items-per-page" class="form-select form-select-sm" style="width: auto;">
+                                <option value="10" selected>10</option>
+                                <option value="20">20</option>
+                                <option value="50">50</option>
+                                <option value="1000">1000</option>
+                                <option value="all">Tất cả</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0" id="affiliate-details-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 5%;">#</th>
+                                        <th>Tên Affiliate</th>
+                                        <th class="text-center">Tổng đơn</th>
+                                        <th class="text-center">Hoàn thành</th>
+                                        <th class="text-center">Đang xử lý</th>
+                                        <th class="text-center">Đã hủy</th>
+                                        <th scope="col" class="text-end">HH Tự nhiên (W)</th>
+                                <th scope="col" class="text-end">HH Quảng cáo (Z)</th>
+                                <th scope="col" class="text-end">Tổng Hoa Hồng</th>
+                                <th scope="col" class="text-center">Phân tích</th>
+                                    </tr>
+                                </thead>
+                                <tfoot class="table-light fw-bold" id="affiliate-details-table-footer">
+                                    <tr><td colspan="10" class="text-center p-3">Đang tính tổng...</td></tr>
+                                </tfoot>
+                                <tbody id="affiliate-details-table-body">
+                                    <tr><td colspan="9" class="text-center p-5 text-muted">Đang tải dữ liệu...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- <<-- THÊM: Khu vực phân trang -->>
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div id="aff-list-info" class="small text-muted"></div>
+                            <nav aria-label="Phân trang Affiliate">
+                                <ul class="pagination pagination-sm mb-0" id="affiliate-pagination">
+                                    <!-- Các nút phân trang sẽ được tạo bằng JavaScript -->
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                
+            </div> <!-- End Affiliate Tab Pane -->
+
+        </div> <!-- End Tab Content -->
+    </div> <!-- End Container Fluid -->
+
+    <!-- Modals -->
+    <!-- Modal Chi tiết đơn hàng -->
+    <div class="modal fade" id="orderDetailModal" tabindex="-1" aria-labelledby="orderDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orderDetailModalLabel">Chi tiết đơn hàng <span id="detail-order-id-header" class="badge bg-primary ms-2">-</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-4">
+                        <!-- Thông tin đơn hàng -->
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header bg-light py-2">
+                                    <h6 class="mb-0">Thông tin đơn hàng</h6>
+                                </div>
+                                <div class="card-body">
+                                    <table class="table table-sm table-borderless mb-0">
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-muted" style="width: 40%">Mã đơn hàng:</td>
+                                                <td class="fw-semibold" id="detail-order-id">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Mã vận đơn:</td>
+                                                <td id="detail-tracking-number">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Trạng thái:</td>
+                                                <td id="detail-order-status">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Ngày tạo đơn:</td>
+                                                <td id="detail-order-date">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Ngày giờ đẩy sang ĐVVC:</td>
+                                                <td id="detail-shipping-date">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Tình trạng đối soát:</td>
+                                                <td id="detail-verification-status">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Địa chỉ:</td>
+                                                <td id="detail-customer-address">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Ghi chú:</td>
+                                                <td id="detail-order-notes">-</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Thông tin tài chính -->
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header bg-light py-2">
+                                    <h6 class="mb-0">Thông tin tài chính</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-12 text-center mb-3">
+                                            <div class="h3 mb-0 text-primary" id="detail-total-revenue">0₫</div>
+                                            <small class="text-muted">Tổng doanh thu thực nhận</small>
+                                        </div>
+                                        <div class="col-12">
+                                            <table class="table table-sm table-borderless mb-0">
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-muted">Đơn giá gốc:</td>
+                                                        <td class="text-end" id="detail-original-price">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-muted">Sàn trợ giá:</td>
+                                                        <td class="text-end" id="detail-platform-subsidy">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-muted">Phí AFF:</td>
+                                                        <td class="text-end" id="detail-aff-fee">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-muted">Tên AFF:</td>
+                                                        <td class="text-end" id="detail-aff-name">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-muted">Phí vận chuyển:</td>
+                                                        <td class="text-end" id="detail-shipping-fee">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-muted">Phí sàn:</td>
+                                                        <td class="text-end" id="detail-platform-fee">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-muted">Phí Xtra:</td>
+                                                        <td class="text-end" id="detail-xtra-fee">-</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-muted">Phí Flash Sale:</td>
+                                                        <td class="text-end" id="detail-flash-sale-fee">-</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách sản phẩm -->
+                    <div class="card">
+                        <div class="card-header bg-light py-2">
+                            <h6 class="mb-0">Danh sách sản phẩm</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0" id="detail-products-table">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th style="width: 5%">#</th>
+                                            <th>Tên sản phẩm</th>
+                                            <th style="width: 10%">Loại</th>
+                                            <th style="width: 10%">Số lượng</th>
+                                            <th style="width: 15%">Đơn giá</th>
+                                            <th style="width: 15%" class="text-end">Thành tiền</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="detail-products-table-body">
+                                        <!-- Dữ liệu sẽ được điền vào đây bằng JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Danh sách Đơn hàng Affiliate -->
+    <div class="modal fade" id="affiliateOrdersModal" tabindex="-1" aria-labelledby="affiliateOrdersModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"> 
+            <div class="modal-content">
+                <div class="modal-header">
+                        <h5 class="modal-title" id="affiliateOrdersModalLabel">Danh sách đơn hàng cho: <span id="modal-affiliate-order-list-name" class="fw-bold text-primary"></span> - <span id="modal-affiliate-order-list-status" class="badge bg-secondary"></span></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body-filters p-3 bg-light border-bottom">
+                        <div class="row g-2 align-items-center">
+                            <div class="col-auto">
+                                <label for="modal-content-type-filter" class="col-form-label">Lọc:</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select id="modal-content-type-filter" class="form-select form-select-sm">
+                                    <option value="all" selected>Tất cả loại nội dung</option>
+                                    <!-- Options will be populated by JS -->
+                                </select>
+                            </div>
+                             <div class="col-md-4">
+                                <select id="modal-status-filter" class="form-select form-select-sm">
+                                    <option value="all" selected>Tất cả trạng thái</option>
+                                    <!-- Options will be populated by JS -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                <div class="modal-body p-0"> 
+                    <div class="table-responsive">
+                         <table class="table table-hover table-striped align-middle mb-0" id="affiliate-orders-modal-table"> 
+                             <thead class="table-light sticky-top"> 
+                                 <tr>
+                                     <th>ID Đơn hàng</th>
+                                     <th>Ngày tạo đơn</th> 
+                                     <th>Tên Affiliate</th>
+                                     <th>Trạng thái</th>
+                                     <th>Loại nội dung</th>
+                                     <th class="text-end">Doanh thu (T)</th>
+                                     <th class="text-center">% HH TN (S)</th>
+                                     <th class="text-end">HH Tự nhiên (W)</th>
+                                     <th class="text-center">% HH QC (X)</th>
+                                     <th class="text-end">HH Quảng cáo (Z)</th>
+                                     <th class="text-end">Tổng HH</th>
+                                 </tr>
+                             </thead>
+                             <tbody id="affiliate-orders-modal-table-body">
+                                 <!-- Dữ liệu sẽ được điền bởi JS -->
+                                 <tr><td colspan="11" class="text-center p-5">Đang tải...</td></tr> 
+                             </tbody>
+                         </table>
+                     </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between align-items-center"> <!-- <<-- SỬA: dùng flex -->
+                    <!-- <<-- THÊM: Controls phân trang modal -->>
+                    <div class="d-flex align-items-center">
+                         <div id="modal-order-count-info" class="small text-muted me-3"></div>
+                         <div class="d-flex align-items-center">
+                             <label for="modal-items-per-page" class="form-label mb-0 me-1 small">Hiển thị:</label>
+                            <select id="modal-items-per-page" class="form-select form-select-sm" style="width: auto;">
+                                <option value="10" selected>10</option>
+                                <option value="20">20</option>
+                                <option value="50">50</option>
+                                <option value="all">Tất cả</option>
+                            </select>
+                         </div>
+                    </div>
+                    <nav aria-label="Phân trang modal">
+                        <ul class="pagination pagination-sm mb-0" id="modal-pagination">
+                            <!-- Nút phân trang modal -->
+                        </ul>
+                    </nav>
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle (Popper included) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/vn.js"></script> <!-- Tiếng Việt cho Flatpickr -->
+    <!-- Chart.js JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+    <!-- Your Custom Javascript -->
+    <script src="./assets/js/theme.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script defer src="main.js"></script>
+    <script defer src="overviewTab.js"></script>
+    <script defer src="tiktokMoneyTab.js"></script>
+    <script src="affiliateTab.js"></script>
+    <script src="affiliateAnalysis.js"></script>
+
+</body>
+</html>
